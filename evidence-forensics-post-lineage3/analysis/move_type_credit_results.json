@@ -1,0 +1,126 @@
+{
+ "replay_mismatches": 0,
+ "move_types": {
+  "T1.order": {
+   "proposals": 134,
+   "improve_rate": 0.425,
+   "worse_rate": 0.575,
+   "neutral_rate": 0.0,
+   "to_infeasible_rate": 0.104,
+   "success_up_but_infeasible": 2,
+   "mean_dsucc": -0.0033,
+   "max_dsucc": 0.0465,
+   "theta_final_mean": 1.326
+  },
+  "T1.depth": {
+   "proposals": 114,
+   "improve_rate": 0.158,
+   "worse_rate": 0.842,
+   "neutral_rate": 0.0,
+   "to_infeasible_rate": 0.325,
+   "success_up_but_infeasible": 36,
+   "mean_dsucc": -0.0029,
+   "max_dsucc": 0.0401,
+   "theta_final_mean": 0.856
+  },
+  "T2.kind": {
+   "proposals": 84,
+   "improve_rate": 0.083,
+   "worse_rate": 0.917,
+   "neutral_rate": 0.0,
+   "to_infeasible_rate": 0.405,
+   "success_up_but_infeasible": 32,
+   "mean_dsucc": -0.0095,
+   "max_dsucc": 0.0705,
+   "theta_final_mean": 0.765
+  },
+  "T2.perm": {
+   "proposals": 151,
+   "improve_rate": 0.318,
+   "worse_rate": 0.682,
+   "neutral_rate": 0.0,
+   "to_infeasible_rate": 0.232,
+   "success_up_but_infeasible": 0,
+   "mean_dsucc": -0.0233,
+   "max_dsucc": 0.0657,
+   "theta_final_mean": 1.119
+  },
+  "T3.kind": {
+   "proposals": 128,
+   "improve_rate": 0.109,
+   "worse_rate": 0.891,
+   "neutral_rate": 0.0,
+   "to_infeasible_rate": 0.133,
+   "success_up_but_infeasible": 16,
+   "mean_dsucc": -0.0318,
+   "max_dsucc": 0.0657,
+   "theta_final_mean": 0.699
+  },
+  "T3.perm": {
+   "proposals": 161,
+   "improve_rate": 0.329,
+   "worse_rate": 0.671,
+   "neutral_rate": 0.0,
+   "to_infeasible_rate": 0.05,
+   "success_up_but_infeasible": 7,
+   "mean_dsucc": -0.0006,
+   "max_dsucc": 0.0112,
+   "theta_final_mean": 1.202
+  },
+  "T4.order": {
+   "proposals": 139,
+   "improve_rate": 0.453,
+   "worse_rate": 0.547,
+   "neutral_rate": 0.0,
+   "to_infeasible_rate": 0.065,
+   "success_up_but_infeasible": 2,
+   "mean_dsucc": -0.0017,
+   "max_dsucc": 0.0721,
+   "theta_final_mean": 1.417
+  },
+  "T4.depth": {
+   "proposals": 98,
+   "improve_rate": 0.163,
+   "worse_rate": 0.837,
+   "neutral_rate": 0.0,
+   "to_infeasible_rate": 0.418,
+   "success_up_but_infeasible": 17,
+   "mean_dsucc": -0.0052,
+   "max_dsucc": 0.0497,
+   "theta_final_mean": 0.839
+  },
+  "T4.refuse": {
+   "proposals": 63,
+   "improve_rate": 0.0,
+   "worse_rate": 0.095,
+   "neutral_rate": 0.905,
+   "to_infeasible_rate": 0.032,
+   "success_up_but_infeasible": 1,
+   "mean_dsucc": -0.0013,
+   "max_dsucc": 0.024,
+   "theta_final_mean": 0.728
+  },
+  "T5.first": {
+   "proposals": 439,
+   "improve_rate": 0.494,
+   "worse_rate": 0.46,
+   "neutral_rate": 0.046,
+   "to_infeasible_rate": 0.009,
+   "success_up_but_infeasible": 1,
+   "mean_dsucc": -0.0007,
+   "max_dsucc": 0.0224,
+   "theta_final_mean": 1.024
+  },
+  "T5.tail": {
+   "proposals": 73,
+   "improve_rate": 0.452,
+   "worse_rate": 0.548,
+   "neutral_rate": 0.0,
+   "to_infeasible_rate": 0.014,
+   "success_up_but_infeasible": 1,
+   "mean_dsucc": -0.0004,
+   "max_dsucc": 0.0224,
+   "theta_final_mean": 1.024
+  }
+ }
+}

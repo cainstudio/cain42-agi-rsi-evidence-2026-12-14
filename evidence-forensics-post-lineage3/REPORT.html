@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Post-LINEAGE-3 forensic review</title>
+<meta name="claude:search" content="A research review document analysing why three inheritance experiments in an experimental self-improving search system produced no causal effect, with a ranked list of causes and a proposed next experiment. It opens with a bar chart comparing every experimental arm against a structure-aware oracle, followed by evidence tables, hypotheses and a storage budget. Also called a forensic failure analysis, post-mortem or study design review.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf2,#0d1c24);--ink:light-dark(#13242e,#e6eef0);--sea:light-dark(#bfe3ee,#123544);--brown:light-dark(#a8551b,#e0a070);--acc:light-dark(#d6127e,#ff5fae);--mute:light-dark(#4b5d66,#9fb3bb);--line:light-dark(#d9dccb,#24404d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Overpass,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.hero{background:var(--sea)}
+h1{font-size:clamp(32px,4.6vw,50px);line-height:1.05;font-weight:800;margin:.2em 0 .4em;max-width:22ch}
+h2{font-size:clamp(24px,2.6vw,32px);line-height:1.1;font-weight:800;margin:0 0 .6em}
+h3{font-size:18px;margin:1.4em 0 .4em}
+p,li{max-width:70ch}
+.status{font-weight:600;color:var(--brown);margin:0}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.bars{display:grid;gap:8px;margin-top:8px}
+.row{display:grid;grid-template-columns:9.5em minmax(0,1fr) 3.4em;gap:10px;align-items:center;font-size:14px}
+.tr{background:light-dark(#ffffff88,#0d1c2488);height:24px;border-radius:3px;overflow:hidden}
+.b{height:100%;background:var(--brown)}
+.b.o{background:var(--acc)}
+.num{text-align:right;font-weight:600}
+.cap{font-size:13px;color:var(--mute);margin-top:10px}
+.big{font-size:clamp(36px,5vw,56px);font-weight:800;line-height:1;color:var(--acc)}
+.kf{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:18px;margin:22px 0 0}
+.kf div{border-top:2px solid var(--ink);padding-top:8px}
+.kf b{display:block;font-size:28px;line-height:1.1}
+nav.scroll{display:flex;gap:18px;white-space:nowrap;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);font-size:15px}
+nav a{color:var(--ink);text-decoration:none;font-weight:600}nav a:hover{color:var(--acc)}
+a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+section+section{border-top:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:800}
+.scroll{overflow-x:auto}
+pre{overflow-x:auto;background:var(--sea);padding:14px;border-radius:4px;font-size:13px}
+code{overflow-wrap:anywhere}
+.tag{font-weight:800;color:var(--brown)}
+.ask{background:var(--sea);padding:18px 20px;border-radius:4px}
+.ask ol{margin:.4em 0 0;padding-left:1.2em}
+html{scroll-padding-top:20px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}.row{grid-template-columns:7.5em minmax(0,1fr) 3em}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head><body>
+
+<header class="band hero"><div class="in">
+<p class="status">AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL · LEVEL E: NOT ESTABLISHED · Independent external replications: 0</p>
+<p class="status">For review · FIRME AI CORPORATION · CAIN-42 · Miami · 2026-12-15 · No new experiment was run</p>
+<div class="grid">
+<div>
+<h1>Inheritance failed because the benchmark has nothing left to discover</h1>
+<p>In all three lineage studies, every inherited object (mechanism, genome, search strategy) only reorders or truncates a fixed, closed candidate list that already contains every right answer. The 907,200-genome space behaves like 4,914 genomes, and the score is a sum over five tiers. Inheritance could only save evaluations, never add capability.</p>
+<div class="kf">
+<div><b>4,914</b>behaviourally distinct genomes (of 907,200)</div>
+<div><b>0</b>possible tier-5 transfer effect: all 14 options score 1.000</div>
+<div><b>+1.6 pp</b>local search over random at matched compute (post-hoc)</div>
+</div>
+</div>
+<div>
+<h3 style="margin-top:0">Dev success: every arm vs. an 88-evaluation structure-aware oracle</h3>
+<div class="bars" id="bars"></div>
+<p class="cap">LINEAGE-3 means over 48 replicates, dev split. The oracle is derived exactly from the frozen per-tier tables (additive fitness, op ceiling 280); it was never an arm in any study. Scale starts at 0.78.</p>
+</div>
+</div>
+</div></header>
+
+<nav class="scroll" aria-label="Sections"><a href="#findings">Findings</a><a href="#evidence">Evidence</a><a href="#causes">Causes</a><a href="#credit">Strategy credit</a><a href="#targets">Next targets</a><a href="#lib1">LIB-1 design</a><a href="#eng">Engineering</a><a href="#record">Record</a><a href="#storage">Storage</a><a href="#roadmap">Roadmap</a></nav>
+
+<section class="band" id="findings"><div class="in">
+<h2>Seven findings, each labelled by strength</h2>
+<p>Tags: <span class="tag">FACT</span> observed or computed from frozen code and data · <span class="tag">STAT</span> statistical interpretation · <span class="tag">MECH</span> mechanistic explanation · <span class="tag">SPEC</span> speculation · <span class="tag">OPEN</span> unresolved. <b>POST-HOC</b> marks exploratory use of the already-revealed test_D seeds.</p>
+<ol>
+<li><span class="tag">FACT</span> <b>The substrate is closed.</b> T2 FULL contains every T2 target, T3 D2 every T3 target, and every T5 option tries all 7 statistics within its 12-op budget (checked in code). There are 4,914 distinct genomes on dev (about 12.3 bits). The fitness is additively separable; the op ceiling is the only coupling. Inheritance can transmit a warm start, which LINEAGE-1b measured as about 85% fewer evaluations, but not capability.</li>
+<li><span class="tag">FACT</span> <b>Three controls could not detect an effect.</b> Tier 5 scores 1.000 for all 14 options on every split, so L1b H7, L2 H7 and L3 H6 were 0 by construction, and L1a's "withheld family 1.000" was also at ceiling. The L1b ablation runs the same operator from the same G0 (<code>run_lineage1.py:139–141</code>). The L2/L3 ablation restarts from HUMAN_BEST, whose dev success (0.869) exceeds the random-12 G0 in 47 of 48 replicates. No verdict reverses, but transfer was never tested.</li>
+<li><span class="tag">MECH</span> <b>The LINEAGE-3 strategy learned the wrong lesson.</b> Capability moves (T2.kind, T3.kind) improve only 8–11% of the time because 13–41% break the op ceiling; θ down-weights them to 0.77 and 0.70. Tier 5, with zero success variance, took 32% of proposals. A context-free weight per move type cannot express "raise T2.kind only when another tier frees ops".</li>
+<li><span class="tag">STAT</span> <b>POST-HOC: "random beats inheritance" needs correcting.</b> At matched 48 evaluations, S_INHERIT_G3 beats RANDOM_48 by +1.62 pp [0.44, 2.75] (33/48 wins); S_HUMAN by +1.51 pp. Random wins only with 2–4× compute. Hill-climbing helps a little; inheriting the strategy adds nothing.</li>
+<li><span class="tag">FACT</span> <b>The strongest baseline was missing.</b> Because fitness is additive, 88 one-tier-at-a-time evaluations recover every per-tier table, and an exact knapsack gives the dev oracle 0.904 (test_D 0.894 POST-HOC, at 287 ops, above the 280 ceiling on that split). Every lineage arm is near 0.845; random-192 reaches 0.856.</li>
+<li><span class="tag">FACT</span> <b>Overfitting and leakage are ruled out.</b> Dev→test_D gap 0.4–0.7 pp; dev–val option-rank correlation 0.92–0.99; shuffled-label and coincident controls pass.</li>
+<li><b>Next target:</b> inheritance of invented, validated library primitives, using machinery CAIN already has (OOS-1/4/10, HO-16, PRIM-28…30) under lineage-grade controls. Proposed study LIB-1, deliberately not yet named LINEAGE-4.</li>
+</ol>
+</div></section>
+
+<section class="band" id="evidence"><div class="in">
+<h2>The evidence is intact, but LINEAGE-1 is two studies and neither is public</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Integrity check</th><th>Result</th></tr></thead><tbody>
+<tr><td>L3 MANIFEST.sha256 and SHA256SUMS.txt</td><td>PASS</td></tr>
+<tr><td>L2 SHA256SUMS.txt</td><td>PASS</td></tr>
+<tr><td>Local HEAD = GitHub HEAD (lineage2)</td><td>58d103db… = 58d103db…</td></tr>
+<tr><td>Local HEAD = GitHub HEAD (lineage3)</td><td>4e82a534… = 4e82a534…</td></tr>
+<tr><td>Frozen code identical across local src, L2 repo and L3 repo</td><td>identical</td></tr>
+<tr><td>Exact replay of all 48 S_INHERIT dev lineages</td><td>0 mismatches</td></tr>
+</tbody></table></div>
+<ul>
+<li><span class="tag">FACT</span> Two studies carry the ID RSI-LINEAGE-1: <b>1a</b> <code>CAIN42_RSI_LINEAGE1_2026-12-14</code> (96 configs, one bench seed, 23 protected tasks, prereg 069c074f…, outcome B) and <b>1b</b> <code>CAIN42_RSI_LINEAGE1_BENCH_2026-12-14</code> (243 genomes, prereg 5036c1bd…, C_COMPUTE). LINEAGE-2 builds on 1b.</li>
+<li><span class="tag">FACT</span> No public LINEAGE-1 repository exists. The 1b bench code is published hash-identical inside the L2 and L3 repos; results, reports and verifiers are local only.</li>
+<li><span class="tag">FACT</span> L1a's shuffled-label control scored 0.913, equal to the discovered config (disclosed in its report).</li>
+<li><span class="tag">FACT</span> No Ed25519 signatures for L2/L3 (key on Atlanta); integrity rests on SHA-256 + RFC-3161.</li>
+</ul>
+<h3>Unified evidence table</h3>
+<div class="scroll"><table><thead><tr><th></th><th>LINEAGE-1a</th><th>LINEAGE-1b (BENCH)</th><th>LINEAGE-2</th><th>LINEAGE-3</th></tr></thead><tbody>
+<tr><th>Question</th><td>does a discovered mechanism improve the next discovery?</td><td>same, on bench v1</td><td>can a larger parametric space make inheritance causal?</td><td>can the search strategy be inherited?</td></tr>
+<tr><th>Design</th><td>exhaustive G0 on 96 configs; Hamming-1 G1/G2</td><td>243 genomes; G0 random-12; G1/G2 local-12</td><td>907,200 genomes; 12 evals/gen</td><td>same space; θ over 11 move types; G0–G3</td></tr>
+<tr><th>Replicates</th><td>1 (seeds 7/11 exploratory)</td><td>12 × 2 lineages</td><td>12 × 2 lineages</td><td>48</td></tr>
+<tr><th>Protected sets</th><td>23 tasks</td><td>12 committed test seeds</td><td>test_L1 + fresh test_C</td><td>fresh test_D (24 seeds) + L1 + C</td></tr>
+<tr><th>Compute</th><td>27,876 ops G0 discovery</td><td>1,584 evals, 30 s</td><td>1,872 evals, 66 s</td><td>~110 s</td></tr>
+<tr><th>Inherited</th><td>config</td><td>genome</td><td>parametric genome</td><td>genome + θ</td></tr>
+<tr><th>Controls</th><td>static, human, random, oracle, ablation, shuffled</td><td>G0 stack, RANDOM_36, ablation-from-G0</td><td>ablation-from-HUMAN, knockout, RANDOM_36</td><td>S_HUMAN, S_SHUFFLED, S_ONLY, NO_INHERIT, RANDOM_48/96/192, cold start</td></tr>
+<tr><th>Main effect</th><td>+0.565 vs static</td><td>G2−G0 +0.057 [0.029, 0.087]</td><td>G2−G0 +0.037 [0.018, 0.057]</td><td>S_INHERIT−S_HUMAN +0.001 [−0.008, 0.010]</td></tr>
+<tr><th>Failed</th><td>H1 cost (2.66×), H4 successor</td><td>H1, H2, H5, H7, H8</td><td>H5, H7, H8</td><td>H1–H6</td></tr>
+<tr><th>Passed controls</th><td>ablation (−0.174)</td><td>H3, H4, H6, H9</td><td>H1–H4, H6, H9</td><td>H_reg, leakage</td></tr>
+<tr><th>Transfer</th><td>tier 5 = 1.000 (ceiling)</td><td>H7 −0.003 (untestable)</td><td>H7 ≈ 0 (untestable)</td><td>cold −0.003; H6 0.000 (untestable)</td></tr>
+<tr><th>Verifier</th><td>0 errors</td><td>24 rows, 0 mismatches</td><td>PASS</td><td>PASS; replay re-confirmed</td></tr>
+<tr><th>Verdict</th><td>B</td><td>C_COMPUTE</td><td>C_COMPUTE</td><td>NO_EFFECT</td></tr>
+<tr><th>Known limitation</th><td>n=1; shuffled control non-discriminating</td><td>ablation ≡ treatment</td><td>ablation start confounded</td><td>θ context-free; ceiling-confounded credit</td></tr>
+</tbody></table></div>
+<p><b>Replicated across studies:</b> a positive search gain over G0 (1b, 2, and L3 G3−G0 +4.1 pp [3.2, 4.9]); no causal effect of inheritance (1b, 2, 3); no compounding beyond restarting (1a, 1b, 2, 3); inheritance saves evaluations (1a, 1b); leakage controls pass (1b, 2, 3). <b>Single study only:</b> G2&gt;G1 compounding in 10/12 (L2, explained by space size); the cost failure (1a).</p>
+</div></section>
+
+<section class="band" id="causes"><div class="in">
+<h2>Ranked causes: a closed substrate first, a separable knapsack second</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Rank</th><th>Hypothesis</th><th>Supporting</th><th>Contradicting</th><th>Falsified by</th><th>Smallest distinguishing test</th></tr></thead><tbody>
+<tr><td>1</td><td>Closed substrate: heritable objects cannot carry capability</td><td>closure verified in code; 4,914 classes; inheritance = evaluations saved; widening (L2) gave no causality</td><td>L2 compounding (explained by space size)</td><td>an inherited genome or θ beating G0-level exhaustive search</td><td>none on v1 (a code property); test the converse in LIB-1</td></tr>
+<tr><td>2</td><td>Separable knapsack: structure-aware search beats any lineage</td><td>additivity; 88-eval exact oracle 0.904 above all arms</td><td>none found</td><td>a lineage arm ≥ that baseline at matched evaluations</td><td>run the 88-eval baseline on dev2 → val (~1 min, dev only)</td></tr>
+<tr><td>3</td><td>Ceiling-confounded credit: θ punishes capability moves</td><td>kind moves 8–11% improve, up to 41% infeasible; θ down-weights them</td><td>T1.order and T4.order also up-weighted, with real headroom</td><td>a slack-conditioned θ also showing no gain</td><td>dev-only replay, θ conditioned on slack bins vs flat; 48 reps, ~2 min</td></tr>
+<tr><td>4</td><td>Uninformative transfer controls</td><td>tier 5 = 1.000 everywhere; L1b ablation ≡ treatment; HUMAN start dominates</td><td>—</td><td>a factual defect, not falsifiable</td><td>preflight power check (engineering item 1)</td></tr>
+<tr><td>5</td><td>Non-adaptive strategy representation</td><td>θ consistency weak (Spearman 0.096 vs null 0.005); S_SHUFFLED ≈ S_INHERIT (+0.6 pp, n.s.)</td><td>θ is non-random (above null)</td><td>—</td><td>subsumed by rank 3</td></tr>
+<tr><td>Rejected</td><td>Overfitting / leakage</td><td>—</td><td>dev−test gap &lt; 1 pp; rank r ≥ 0.92; controls pass</td><td>—</td><td>—</td></tr>
+<tr><td>Rejected</td><td>Global ceiling effect as the main cause</td><td>tier-5 ceiling</td><td>≈5 pp headroom to the dev oracle remained</td><td>—</td><td>—</td></tr>
+</tbody></table></div>
+<p><span class="tag">MECH</span> <b>Interactions.</b> θ's value depends on the genome's op slack, so inheriting θ without that context destroys its meaning. At 12 evaluations per generation the update sees about one proposal per move type, so noise is the size of the signal. Depth is capped at 2, so library value is 0 by construction. Evaluation is exact and leak-free. Larger closed spaces add compounding but not transfer. The only real transfer test (cold start) was null, as a context-free θ would predict.</p>
+<p><span class="tag">OPEN</span> Whether a context-conditioned strategy would show an effect on v1. Low priority: even a positive result is bounded by the 0.904 oracle that 88 evaluations already reach.</p>
+</div></section>
+
+<section class="band" id="credit"><div class="in">
+<h2>The strategy update penalised the moves that carry headroom</h2>
+<p>Every S_INHERIT dev proposal, replayed exactly (0 mismatches), by move type.</p>
+<div class="scroll"><table><thead><tr><th>Move type</th><th>Proposals</th><th>Improve</th><th>→ infeasible</th><th>Success up, infeasible</th><th>Final θ</th></tr></thead><tbody id="credit-rows"></tbody></table></div>
+<p class="cap">Tier-5 "improvements" are op reductions only; tier-5 success is always 1.000. Tier-5 θ was frozen by design.</p>
+</div></section>
+
+<section class="band" id="targets"><div class="in">
+<h2>Inherit invented, validated primitives next, and measure discovery yield</h2>
+<p>Scores 1–5 (5 best), ranked by scientific value for the RSI question.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Rank</th><th>Target</th><th>Importance</th><th>Feasibility</th><th>Main risk</th><th>Falsifiable prediction</th></tr></thead><tbody>
+<tr><td>1</td><td>Invented primitives + compositional library</td><td>5</td><td>4 (OOS-1/4/10 code exists)</td><td>bench built so libraries win by construction</td><td>beats a matched random library and compute-matched no-library by ≥ 5 pp</td></tr>
+<tr><td>2</td><td>Discovery capability: does an inherited library raise next-generation invention yield?</td><td>5</td><td>3 (depends on 1)</td><td>yield rises only because tasks get easier</td><td>G(n+1) yield ≥ 1.25× a fresh lineage's</td></tr>
+<tr><td>3</td><td>Negative knowledge</td><td>3</td><td>5</td><td>efficiency only, not capability</td><td>≥ 30% fewer evaluations to the same dev solve rate</td></tr>
+<tr><td>4</td><td>Evaluation capability</td><td>4</td><td>3</td><td>false discoveries currently rare</td><td>false-promotion rate falls, true promotions kept</td></tr>
+<tr><td>5</td><td>Causal knowledge</td><td>4</td><td>2</td><td>annotations unused</td><td>causally annotated entries chosen first</td></tr>
+<tr><td>6</td><td>Resource-aware discovery</td><td>2</td><td>4</td><td>already falsified on v1</td><td>—</td></tr>
+<tr><td>7</td><td>Representation invention</td><td>5</td><td>1</td><td>unbounded scope, no clean control</td><td>defer</td></tr>
+<tr><td>8</td><td>Search strategy (L3 form)</td><td>1</td><td>5</td><td>falsified on v1</td><td>slack-conditioned variant only, secondary</td></tr>
+</tbody></table></div>
+<p>Selected: ranks 1 and 2 in one study, with rank 3 as a cheap secondary arm.</p>
+</div></section>
+
+<section class="band" id="lib1"><div class="in">
+<h2>LIB-1: a draft protocol that can fail, with its failure modes named</h2>
+<p><b>Question.</b> When a generation invents library primitives by compressing its own solved programs and passes them on, does the successor (a) solve tasks it otherwise could not at matched compute, because of those specific inventions, and (b) invent useful new primitives faster than a lineage without that inheritance?</p>
+<p><b>Substrate.</b> Reuse, hash-pinned and imported by path without edits: the OOS-1 typed DSL <code>list[int] → int</code> and sound enumerator (<code>oos1_open_synth.py</code>) and the promotion logic of <code>oos4_primitive_promotion.py</code> and <code>oos10_iterated_promotion.py</code>. That line had no random-library or compute-matched arms in OOS-4/10, few seeds and hand-chosen motifs.</p>
+<p><b>Benchmark, frozen before any evaluation.</b> Latent motifs are sampled from a declared grammar of 2–3-stage unary chains by a committed seed, not hand-picked. Families are stratified by depth (2, 3, 4, 6). Splits: dev, dev2 (validation gate only), dev3 (cold start), test seeds committed by SHA-256, plus an unseen-motif family and a structurally distinct family. Manipulation checks (dev only): <b>M1</b> no-library search at budget B solves ≤ 20% of depth ≥ 4 tasks; <b>M2</b> with 50× budget it solves ≥ 95%; <b>M3</b> every transfer endpoint has non-zero between-arm variance on dev, the gate that would have caught the tier-5 defect.</p>
+<h3>Arms</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Code</th><th>Arm</th><th>Purpose</th></tr></thead><tbody>
+<tr><td>A</td><td>BASE: OOS-1 enumerator, no library, budget B</td><td>human-designed baseline</td></tr>
+<tr><td>A′</td><td>BASE_STRONG: bottom-up enumerator with observational-equivalence pruning</td><td>strongest non-inheriting search</td></tr>
+<tr><td>G</td><td>BASE_MATCHED: A′ plus the per-task share of all invention compute</td><td>compute-matched</td></tr>
+<tr><td>E</td><td>LIB_INHERIT: library promoted from G(n)'s solved dev programs, validated on dev2, inherited cumulatively</td><td>treatment</td></tr>
+<tr><td>G″</td><td>LIB_RANDOM: same size and definition-length distribution, random well-typed sub-programs</td><td>specificity</td></tr>
+<tr><td>F</td><td>FRAGMENT_CACHE: whole solved programs as templates</td><td>abstraction vs memorisation</td></tr>
+<tr><td>H1</td><td>INVENT_OFF: inherits the G1 library, invention disabled in G2/G3</td><td>artifact vs ongoing discovery</td></tr>
+<tr><td>H2</td><td>FRESH_LINEAGE: empty inheritance each generation, invention on</td><td>discovery-yield ablation</td></tr>
+<tr><td>N</td><td>NEG_ONLY (secondary): rejected-candidate list only</td><td>negative-knowledge efficiency</td></tr>
+</tbody></table></div>
+<p>Excluded: <b>B</b> (bench-v1 mechanisms do not apply to the new tasks; A/A′ take its role), <b>C</b> and <b>D</b> (mechanism-selection and strategy inheritance already falsified on v1).</p>
+<h3>Hypotheses (draft; thresholds fixed from a dev-only pilot SD before freezing)</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Id</th><th>Statement</th><th>Test</th></tr></thead><tbody>
+<tr><td>H1</td><td>Test solve, depth ≥ 3: E_G3 − G_G3 ≥ 0.05</td><td>paired sign-flip permutation, Holm, α 0.01</td></tr>
+<tr><td>H2</td><td>E_G3 − LIB_RANDOM_G3 ≥ 0.05</td><td>same family</td></tr>
+<tr><td>H3</td><td>E_G3 − FRAGMENT_G3 ≥ 0.03 on held-out recombinations</td><td>same family</td></tr>
+<tr><td>H4</td><td>Second order: validated promotions per 10⁶ ops in G2–G3, E ≥ 1.25× FRESH_LINEAGE</td><td>same family</td></tr>
+<tr><td>H5</td><td>Knocking out the most-used inherited primitive removes ≥ 50% of its users' gain and moves other tasks ≤ 1 pp</td><td>permutation</td></tr>
+<tr><td>H6</td><td>Cold start: frozen library used on dev3 → test, ≥ 0.03 over G</td><td>permutation</td></tr>
+<tr><td>H7</td><td>Unseen motif: E ≥ G − 0.01 (no regression)</td><td>one-sided CI</td></tr>
+<tr><td>H8</td><td>Structurally distinct family: reported, predicted null</td><td>descriptive</td></tr>
+<tr><td>H_reg</td><td>Val drop &gt; 1 pp between generations in ≤ 25% of replicates</td><td>count</td></tr>
+<tr><td>Leak</td><td>Shuffled-label promotion yields no validated primitive; test seeds unread before freezing</td><td>audit</td></tr>
+</tbody></table></div>
+<p><b>Decision order:</b> NO_EFFECT (not H1) → COMPUTE_OR_NONSPECIFIC (not H2) → MEMORISATION (not H3) → FIRST_ORDER_LIBRARY (H1–H3, H5; not H4) → SECOND_ORDER_DISCOVERY (H1–H6, H_reg, leak).</p>
+<p><b>Central prediction:</b> H1–H3 pass; H4 is genuinely uncertain. <span class="tag">SPEC</span> Latent-reuse task distributions favour library learning, so a pass supports "inheritance helps where structure recurs", not general RSI. FIRST_ORDER_LIBRARY is entirely possible and would be reported as such.</p>
+<p><b>Statistics.</b> Unit = lineage replicate; 48 replicates, n confirmed from the dev pilot SD for power ≥ 0.9 at the SESOI with α 0.01 after Holm. Bootstrap 95% CIs (10,000 resamples). One run, no interim looks; RFC-3161 timestamp of prereg and code hashes before any test seed is read; pilot numbers disclosed in the prereg.</p>
+</div></section>
+
+<section class="band" id="eng"><div class="in">
+<h2>Six small new files, nothing frozen edited</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>File (new)</th><th>Limitation → change</th><th>Expected behaviour</th><th>Regression test</th><th>Cost</th><th>Independent check</th></tr></thead><tbody>
+<tr><td><code>harness/preflight_power.py</code></td><td>refuse to freeze if a transfer endpoint's dev range is below its SESOI, or an ablation start differs in quality from the treatment start</td><td>blocks the tier-5, L1b-ablation and HUMAN-start defects</td><td>flags frozen L1b/L2/L3; passes a synthetic positive control</td><td>seconds, KB</td><td>run on frozen L3; expect H6 flagged</td></tr>
+<tr><td><code>harness/baselines.py</code></td><td>structure-aware baseline (separable coordinate + exact combine on v1; obs-equivalence enumerator on LIB-1)</td><td>always in the arm table</td><td>reproduces dev oracle 0.904</td><td>~1 min</td><td>compare with the forensic oracle</td></tr>
+<tr><td><code>lib1/library_record.py</code></td><td>typed record with validation, provenance and failures</td><td>hash-addressed, &lt; 100 KB per generation</td><td>round-trip, hash stability, rejects ill-typed entries</td><td>KB</td><td>schema check in verifier</td></tr>
+<tr><td><code>lib1/promote.py</code></td><td>compression promotion + dev2 gate + rejection log (wraps oos4/oos10)</td><td>promotes only entries that raise dev2 solve</td><td>re-derives OOS-4 promotions on its own dev tasks</td><td>≤ 10 min</td><td>verifier replay</td></tr>
+<tr><td><code>lib1/taskgen.py</code></td><td>seeded motif sampler, depth strata, unseen and distinct families</td><td>deterministic from (seed, family)</td><td>frozen spec hashes; M1–M3</td><td>seconds</td><td>spec hashes in prereg</td></tr>
+<tr><td><code>lib1/run_lib1.py</code>, <code>prereg_lib1.py</code>, <code>verify_lib1_offline.py</code></td><td>single run, stdlib only</td><td>&lt; 300 MB RAM</td><td><code>--smoke</code> (dev only) equals replay</td><td>≤ 2 CPU-h</td><td>offline verifier; replay kit</td></tr>
+</tbody></table></div>
+<p>Rollback for every item: delete the new file. Frozen modules are imported by path with hash assertions, as <code>run_lineage3.py</code> already does.</p>
+</div></section>
+
+<section class="band" id="record"><div class="in">
+<h2>Each generation passes on a record its successor must re-test</h2>
+<div class="scroll"><pre><code>primitives[]        {id, definition, type, parents[], provenance {gen, replicate, source task hashes},
+                     validation {dev2 Δsolve, n, CI}, usage, cost_ops, status: active|rejected|deprecated, reason}
+failed_primitives[] {candidate, reason, evidence}
+composition_rules[] {pattern, observed support, validation}
+discovery_procedure {promotion params, code sha256}
+evaluation_procedure{gate params, false-promotion audit}
+causal_notes[]      {claim, knockout evidence, status: verified|unverified}
+limitations[], transfer_conditions[], resources {ops, wall, RSS, bytes}, reproducibility {seed commitments, code hashes}</code></pre></div>
+<p>The successor re-validates every inherited entry on its own dev2, keeps, rejects or deprecates it, invents, tries combinations of the survivors and records the result. Rejections are inherited as negative knowledge. Each record is at most 100 KB.</p>
+</div></section>
+
+<section class="band" id="storage"><div class="in">
+<h2>Storage is the only blocker: Miami needs at least 14.5 GB more</h2>
+<div class="kf">
+<div><span class="big">5.5 GB</span><br>free on Miami (75 GB disk, 93% used)</div>
+<div><span class="big">20 GB</span><br>absolute minimum before any new experiment; 25 GB target</div>
+<div><span class="big">&lt; 0.5 GB</span><br>LIB-1's own projected footprint; ≤ 2 CPU-h, &lt; 300 MB RAM</div>
+</div>
+<p>The rule, not LIB-1's size, is the blocker. Large evidence and backup items on the root filesystem were not touched, including <code>node3-divergent-2026-11-15.tar.gz</code> (2.6 GB) and <code>cain-work</code> (1.3 GB). Space should come from added verified capacity, not deletion. Los Angeles was not accessed. This forensic pass wrote about 80 KB, used about 2.5 CPU-minutes and peaked at 43 MB RAM.</p>
+</div></section>
+
+<section class="band" id="roadmap"><div class="in">
+<h2>What happens next depends on two decisions</h2>
+<div class="ask"><b>Needed from reviewers</b><ol>
+<li>Approve or change the LIB-1 design before any of its code is written.</li>
+<li>Provide at least 14.5 GB (target 19.5 GB) of additional verified storage on Miami.</li>
+</ol></div>
+<ol>
+<li><b>Now (no storage needed):</b> review this report; correct the study register (LINEAGE-1a / 1b).</li>
+<li><b>After ≥ 20 GB is verified:</b> build harness items 1–2 and check them against frozen L1b/L2/L3 code (dev only); build LIB-1; run the dev-only pilot; set n; freeze and timestamp; present for review before the single confirmatory run.</li>
+<li><b>If FIRST_ORDER_LIBRARY:</b> study evaluation-capability inheritance as the route to H4. <b>If SECOND_ORDER_DISCOVERY:</b> seek external replication before further claims. <b>If NO_EFFECT or NONSPECIFIC:</b> the open-substrate hypothesis is weakened; report it and examine representation invention.</li>
+</ol>
+<p><b>Reproduce this analysis:</b> <code>python3 -I -B analysis/forensic_reanalysis.py &lt;L3 repo&gt; out.json</code> and <code>python3 -I -B analysis/move_type_credit.py &lt;L3 repo&gt; out.json</code> (stdlib only, about 2 minutes; both assert the frozen code hashes on import).</p>
+<p class="status">AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL · LEVEL E: NOT ESTABLISHED · Independent external replications: 0</p>
+</div></section>
+
+<script>
+{
+const arms=[["G0 (random-12)",.8019],["RANDOM_48",.8267],["S_HUMAN_G3",.8434],["S_INHERIT_G3",.8453],["NO_INHERIT_G3",.848],["RANDOM_96",.8498],["RANDOM_192",.8563],["Structure-aware oracle (88 evals)",.9038,1]];
+const lo=.78,hi=.92;
+document.getElementById("bars").innerHTML=arms.map(([n,v,o])=>`<div class="row"><span>${n}</span><div class="tr"><div class="b${o?" o":""}" style="width:${((v-lo)/(hi-lo)*100).toFixed(1)}%"></div></div><span class="num">${v.toFixed(3)}</span></div>`).join("");
+const cr=[["T1.order",134,.43,.10,2,"1.33"],["T1.depth",114,.16,.33,36,"0.86"],["T2.kind",84,.08,.41,32,"0.77"],["T2.perm",151,.32,.23,0,"1.12"],["T3.kind",128,.11,.13,16,"0.70"],["T3.perm",161,.33,.05,7,"1.20"],["T4.order",139,.45,.07,2,"1.42"],["T4.depth",98,.16,.42,17,"0.84"],["T4.refuse",63,0,.03,1,"0.73"],["T5.first",439,.49,.01,1,"1.02 (frozen)"],["T5.tail",73,.45,.01,1,"1.02 (frozen)"]];
+document.getElementById("credit-rows").innerHTML=cr.map(r=>{const k=r[0].endsWith("kind");return `<tr${k?' style="color:var(--acc);font-weight:600"':""}><td>${r[0]}</td><td>${r[1]}</td><td>${r[2].toFixed(2)}</td><td>${r[3].toFixed(2)}</td><td>${r[4]}</td><td>${r[5]}</td></tr>`}).join("");
+}
+</script>
+</body></html>

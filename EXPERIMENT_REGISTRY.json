@@ -1,0 +1,113 @@
+{
+  "generated_utc": "2026-12-15T02:31:42Z",
+  "rows": [
+    {
+      "claim": "First-order mechanism gain exists but does not compound into successor improvement under preregistered endpoint.",
+      "experiment": "RSI-LINEAGE-1",
+      "question": "Can discovered mechanisms make next discovery process better and compound across generations?",
+      "date": "2026-12-14",
+      "result": "Outcome B_first_order_only: G0 baseline 0.3478 -> DISCOVERED 0.9130 (+0.5652) on protected; ablation no_witness drops to 0.739 (-0.1739). H1 capability PASS, H1 cost FAIL (2.66x > 1.25), H2 PASS, H3 PASS, H4 successor improvement FAIL, H5 withheld family PASS.",
+      "control": "STATIC baseline, ABLATION_no_witness, HUMAN_BEST, ORACLE_protected, RANDOM_MECHANISM, withheld tier 5, shuffled labels; two lineages from STATIC and HUMAN_BEST.",
+      "verifier": "verify_lineage1_offline.py => VERIFY PASS (0 errors); prereg SHA256 069c074f...",
+      "status": "PARTIAL RESULT / PREREGISTERED RESULT",
+      "limitation": "No second-order RSI/compounding; cost > threshold; internal only; 0 external replications; constructed benchmark.",
+      "public_artifact": "/root/cain-work/publish/cain42-rsi-lineage1-2026-12-14/CAIN42_RSI_LINEAGE1_2026-12-14/"
+    },
+    {
+      "claim": "Local search compounds across generations but cause is search/compute, not inheritance.",
+      "experiment": "RSI-LINEAGE-2",
+      "question": "Does larger parametric search space produce compounding across generations?",
+      "date": "2026-12-15 (artifact date; cutoff-sensitive)",
+      "result": "Outcome C_COMPUTE on test_L1 and test_C. G2>G1 in 10/12 dev replicates; G2-G1 positive CI on both splits. But inheritance ablation as good/better (0.8133 vs 0.8033; 0.8361 vs 0.8371); RANDOM_36 within 2pp margin so H8 fails; no tier-5 transfer.",
+      "control": "G0/G1/G2 lineage, ablation from HUMAN_BEST (no inheritance), RANDOM_36 equal-evals, leakage controls, two splits (test_L1,test_C), Holm-adjusted sign tests.",
+      "verifier": "verify_lineage2_offline.py => VERIFY PASS (0 errors); prereg SHA256 ee8e3873...; RFC3161 TSA timestamp 2026-12-15T00:14:05Z.",
+      "status": "PARTIAL RESULT / PREREGISTERED RESULT",
+      "limitation": "Compounding is compute/search effect, not inherited mechanism; no 2nd-order RSI; artifact dated 2026-12-15 (after 2026-12-14 cutoff requested by user); internal only.",
+      "public_artifact": "/root/cain-work/publish/cain42-rsi-lineage2-2026-12-15/CAIN42_RSI_LINEAGE2_2026-12-15/"
+    },
+    {
+      "claim": "Inherited search strategy shows no causal/measurable benefit; closes parameter-search line on bench v1.",
+      "experiment": "RSI-LINEAGE-3",
+      "question": "Can CAIN inherit/improve how it searches (strategy theta over move types)?",
+      "date": "2026-12-15 (artifact date; cutoff-sensitive)",
+      "result": "Outcome NO_EFFECT on primary test_D and secondary test_L1/test_C. H1 +0.0011 CI [-0.0076,0.0095] Holm p=1.0; H4 random 96/192 beats all generational arms.",
+      "control": "S_INHERIT, S_HUMAN (uniform), S_SHUFFLED, S_ONLY, NO_INHERIT, RANDOM_48/96/192, cold start dev2, leakage controls.",
+      "verifier": "verify_lineage3_offline.py run started (timed out at 120s in this session; report states PASS in ~100s) \u2014 NOT RE-VERIFIED TO COMPLETION HERE. Prereg SHA256 0fa0773d...; RFC3161 2026-12-15T01:04:34Z.",
+      "status": "INFORMATIVE NULL / NOT SUPPORTED (for second-order RSI claim) / PREREGISTERED RESULT",
+      "limitation": "No measurable strategy-inheritance benefit; random search more efficient; artifact dated 2026-12-15 after requested cutoff; external replication 0.",
+      "public_artifact": "/root/cain-work/publish/cain42-rsi-lineage3-2026-12-15/CAIN42_RSI_LINEAGE3_2026-12-15/"
+    },
+    {
+      "claim": "Benchmark artifacts exist locally.",
+      "experiment": "CAIN-RSI-Bench v1",
+      "question": "Provides fixed benchmark/splits for lineage experiments",
+      "date": "2026-12-14",
+      "result": "Bench package present with manifest/seeds/core; used by lineage1-3.",
+      "control": "N/A (benchmark artifact)",
+      "verifier": "SHA256SUMS/manifests present in publish packages; not independently re-executed here beyond lineage verifiers.",
+      "status": "VERIFIED INTEGRITY (local package present)",
+      "limitation": "Benchmark is constructed; generalization beyond it unproven.",
+      "public_artifact": "/root/cain-work/publish/cain42-rsi-lineage1-2026-12-14/CAIN42_RSI_LINEAGE1_BENCH_2026-12-14/"
+    },
+    {
+      "claim": "Prompt-reported claim is unverified on this host.",
+      "experiment": "12-hour LONG_HORIZON_GOVERNED_MISSION",
+      "question": "As stated in mission prompt",
+      "date": "unknown/not found locally by 2026-12-14 cutoff evidence scan",
+      "result": "No primary artifact located in /root/cain-work/publish, /root/cain-work/lineage2, or bundle ref names matching E153-E155/long_horizon/rsi_so_2 on this host.",
+      "control": "None verified",
+      "verifier": "None run (artifacts missing).",
+      "status": "UNVERIFIED",
+      "limitation": "Cannot confirm or deny from local evidence; may exist on other nodes/repos not accessible here.",
+      "public_artifact": "NOT FOUND LOCALLY"
+    },
+    {
+      "claim": "Prompt-reported claim is unverified on this host.",
+      "experiment": "E153 Self-Written Research Code",
+      "question": "As stated in mission prompt",
+      "date": "unknown/not found locally by 2026-12-14 cutoff evidence scan",
+      "result": "No primary artifact located in /root/cain-work/publish, /root/cain-work/lineage2, or bundle ref names matching E153-E155/long_horizon/rsi_so_2 on this host.",
+      "control": "None verified",
+      "verifier": "None run (artifacts missing).",
+      "status": "UNVERIFIED",
+      "limitation": "Cannot confirm or deny from local evidence; may exist on other nodes/repos not accessible here.",
+      "public_artifact": "NOT FOUND LOCALLY"
+    },
+    {
+      "claim": "Prompt-reported claim is unverified on this host.",
+      "experiment": "E154 Model-Assisted Research Workforce",
+      "question": "As stated in mission prompt",
+      "date": "unknown/not found locally by 2026-12-14 cutoff evidence scan",
+      "result": "No primary artifact located in /root/cain-work/publish, /root/cain-work/lineage2, or bundle ref names matching E153-E155/long_horizon/rsi_so_2 on this host.",
+      "control": "None verified",
+      "verifier": "None run (artifacts missing).",
+      "status": "UNVERIFIED",
+      "limitation": "Cannot confirm or deny from local evidence; may exist on other nodes/repos not accessible here.",
+      "public_artifact": "NOT FOUND LOCALLY"
+    },
+    {
+      "claim": "Prompt-reported claim is unverified on this host.",
+      "experiment": "E155 Superorganism Test",
+      "question": "As stated in mission prompt",
+      "date": "unknown/not found locally by 2026-12-14 cutoff evidence scan",
+      "result": "No primary artifact located in /root/cain-work/publish, /root/cain-work/lineage2, or bundle ref names matching E153-E155/long_horizon/rsi_so_2 on this host.",
+      "control": "None verified",
+      "verifier": "None run (artifacts missing).",
+      "status": "UNVERIFIED",
+      "limitation": "Cannot confirm or deny from local evidence; may exist on other nodes/repos not accessible here.",
+      "public_artifact": "NOT FOUND LOCALLY"
+    },
+    {
+      "claim": "Prompt-reported claim is unverified on this host.",
+      "experiment": "RSI-SO-2 / Stream V2",
+      "question": "As stated in mission prompt",
+      "date": "unknown/not found locally by 2026-12-14 cutoff evidence scan",
+      "result": "No primary artifact located in /root/cain-work/publish, /root/cain-work/lineage2, or bundle ref names matching E153-E155/long_horizon/rsi_so_2 on this host.",
+      "control": "None verified",
+      "verifier": "None run (artifacts missing).",
+      "status": "UNVERIFIED",
+      "limitation": "Cannot confirm or deny from local evidence; may exist on other nodes/repos not accessible here.",
+      "public_artifact": "NOT FOUND LOCALLY"
+    }
+  ]
+}

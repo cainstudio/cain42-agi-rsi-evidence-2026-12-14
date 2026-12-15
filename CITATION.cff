@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+title: "CAIN-42 AGI-RSI Evidence Snapshot (Local Audit)"
+message: "If you use this evidence package, cite it with the audit date and verify manifests/verifiers."
+type: dataset
+authors:
+  - name: "FIRME AI CORPORATION / CAIN-42 audit snapshot"
+date-released: "2026-12-15"
+version: "2026-12-14-cutoff-audit-2026-12-15T0202Z"
+license: "Proprietary"
+abstract: "Conservative, artifact-bound evidence snapshot for CAIN-42 RSI lineage experiments; includes negative results and unverified-claim disclosures."

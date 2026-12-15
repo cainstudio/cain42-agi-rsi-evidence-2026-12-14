@@ -1,0 +1,484 @@
+{
+ "schema": "cain42.forensics.post_lineage3.v1",
+ "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL \u00b7 LEVEL E: NOT ESTABLISHED",
+ "note": "Read-only reanalysis. test_D statistics are POST-HOC / EXPLORATORY.",
+ "1_effective_space": {
+  "per_tier": {
+   "1": {
+    "options": 20,
+    "distinct_success_vectors_dev": 13,
+    "distinct_success_vectors_dev_dev2_val": 13,
+    "distinct_success_and_ops_vectors_dev": 20,
+    "tier_success_dev_min": 0.4167,
+    "tier_success_dev_max": 1.0,
+    "n_tasks_dev": 96
+   },
+   "2": {
+    "options": 9,
+    "distinct_success_vectors_dev": 6,
+    "distinct_success_vectors_dev_dev2_val": 6,
+    "distinct_success_and_ops_vectors_dev": 9,
+    "tier_success_dev_min": 0.5417,
+    "tier_success_dev_max": 1.0,
+    "n_tasks_dev": 144
+   },
+   "3": {
+    "options": 9,
+    "distinct_success_vectors_dev": 7,
+    "distinct_success_vectors_dev_dev2_val": 7,
+    "distinct_success_and_ops_vectors_dev": 9,
+    "tier_success_dev_min": 0.6875,
+    "tier_success_dev_max": 0.9861,
+    "n_tasks_dev": 144
+   },
+   "4": {
+    "options": 40,
+    "distinct_success_vectors_dev": 9,
+    "distinct_success_vectors_dev_dev2_val": 9,
+    "distinct_success_and_ops_vectors_dev": 20,
+    "tier_success_dev_min": 0.4167,
+    "tier_success_dev_max": 0.6771,
+    "n_tasks_dev": 96
+   },
+   "5": {
+    "options": 14,
+    "distinct_success_vectors_dev": 1,
+    "distinct_success_vectors_dev_dev2_val": 1,
+    "distinct_success_and_ops_vectors_dev": 14,
+    "tier_success_dev_min": 1.0,
+    "tier_success_dev_max": 1.0,
+    "n_tasks_dev": 144
+   }
+  },
+  "nominal_genomes": 907200,
+  "behaviourally_distinct_genomes_by_success_dev": 4914,
+  "behaviourally_distinct_genomes_by_success_and_ops_dev": 453600
+ },
+ "2_oracle": {
+  "per_split_oracle": {
+   "dev": {
+    "success": 0.903846,
+    "ops": 275.08,
+    "unconstrained_success": 0.947115,
+    "front_sizes": [
+     5,
+     3,
+     4,
+     3,
+     1
+    ]
+   },
+   "dev2": {
+    "success": 0.855769,
+    "ops": 255.385,
+    "unconstrained_success": 0.934295,
+    "front_sizes": [
+     6,
+     3,
+     4,
+     4,
+     1
+    ]
+   },
+   "val": {
+    "success": 0.857372,
+    "ops": 270.601,
+    "unconstrained_success": 0.9375,
+    "front_sizes": [
+     5,
+     4,
+     2,
+     3,
+     1
+    ]
+   },
+   "test_D": {
+    "success": 0.867788,
+    "ops": 254.931,
+    "unconstrained_success": 0.945513,
+    "front_sizes": [
+     5,
+     3,
+     2,
+     3,
+     1
+    ]
+   }
+  },
+  "dev_oracle_genome": [
+   "T1|C8|256",
+   "T2|FULL|NAT",
+   "T3|D2|REV",
+   "T4|C8|64|N",
+   "T5|longest_run|S"
+  ],
+  "dev_oracle_genome_scored": {
+   "dev": {
+    "succ": 0.903846,
+    "ops": 275.08,
+    "fit": 0.903846,
+    "feasible": true
+   },
+   "dev2": {
+    "succ": 0.879808,
+    "ops": 288.146,
+    "fit": -1.0,
+    "feasible": false
+   },
+   "val": {
+    "succ": 0.878205,
+    "ops": 305.778,
+    "fit": -1.0,
+    "feasible": false
+   },
+   "test_D": {
+    "succ": 0.894231,
+    "ops": 287.097,
+    "fit": -1.0,
+    "feasible": false
+   }
+  },
+  "HUMAN_genome": [
+   "T1|C32|589",
+   "T2|PAIR|NAT",
+   "T3|D2|NAT",
+   "T4|C8|128|N",
+   "T5|edges|G"
+  ],
+  "HUMAN_scored": {
+   "dev": {
+    "succ": 0.86859,
+    "ops": 323.552,
+    "fit": -1.0,
+    "feasible": false
+   },
+   "dev2": {
+    "succ": 0.860577,
+    "ops": 333.014,
+    "fit": -1.0,
+    "feasible": false
+   },
+   "val": {
+    "succ": 0.844551,
+    "ops": 363.785,
+    "fit": -1.0,
+    "feasible": false
+   },
+   "test_D": {
+    "succ": 0.858974,
+    "ops": 329.705,
+    "fit": -1.0,
+    "feasible": false
+   }
+  },
+  "note": "fitness = sum of per-tier success counts / N, feasible iff sum of per-tier mean ops <= 280. The objective is additively separable across tiers; the ceiling is the only coupling. test_D oracle is POST-HOC."
+ },
+ "3_random_landscape_dev": {
+  "samples": 20000,
+  "feasible_fraction": 0.433,
+  "dev_oracle": 0.903846,
+  "fraction_within": {
+   "0.0": 0.0,
+   "0.005": 0.0,
+   "0.01": 5e-05,
+   "0.02": 0.0003,
+   "0.03": 0.0011
+  },
+  "P(best_of_N within 0.01 of oracle)": {
+   "12": 0.0006,
+   "36": 0.0018,
+   "48": 0.0024,
+   "96": 0.0048,
+   "192": 0.0096
+  },
+  "P(best_of_N within 0.02 of oracle)": {
+   "12": 0.0036,
+   "36": 0.0107,
+   "48": 0.0143,
+   "96": 0.0284,
+   "192": 0.056
+  }
+ },
+ "4_tier_variance_share_dev": {
+  "1": {
+   "share_of_success_variance": 0.3273,
+   "mean_contribution": 0.1135,
+   "max_contribution": 0.1538,
+   "headroom_from_random_mean": 0.0403
+  },
+  "2": {
+   "share_of_success_variance": 0.3491,
+   "mean_contribution": 0.1563,
+   "max_contribution": 0.2308,
+   "headroom_from_random_mean": 0.0744
+  },
+  "3": {
+   "share_of_success_variance": 0.2719,
+   "mean_contribution": 0.1885,
+   "max_contribution": 0.2276,
+   "headroom_from_random_mean": 0.039
+  },
+  "4": {
+   "share_of_success_variance": 0.0518,
+   "mean_contribution": 0.0917,
+   "max_contribution": 0.1042,
+   "headroom_from_random_mean": 0.0124
+  },
+  "5": {
+   "share_of_success_variance": 0.0,
+   "mean_contribution": 0.2308,
+   "max_contribution": 0.2308,
+   "headroom_from_random_mean": 0.0
+  }
+ },
+ "5_option_rank_stability": {
+  "1": {
+   "pearson_dev_val": 0.993,
+   "pearson_dev_testD_POSTHOC": 0.992
+  },
+  "2": {
+   "pearson_dev_val": 0.979,
+   "pearson_dev_testD_POSTHOC": 0.997
+  },
+  "3": {
+   "pearson_dev_val": 0.994,
+   "pearson_dev_testD_POSTHOC": 0.997
+  },
+  "4": {
+   "pearson_dev_val": 0.918,
+   "pearson_dev_testD_POSTHOC": 0.945
+  },
+  "5": {
+   "pearson_dev_val": NaN,
+   "pearson_dev_testD_POSTHOC": NaN
+  }
+ },
+ "6_tier5_transfer_power": {
+  "budget": 12,
+  "candidates_per_option": 7,
+  "tier5_success_range_over_all_14_options": {
+   "dev": {
+    "min": 1.0,
+    "max": 1.0,
+    "distinct_values": 1
+   },
+   "val": {
+    "min": 1.0,
+    "max": 1.0,
+    "distinct_values": 1
+   },
+   "test_D": {
+    "min": 1.0,
+    "max": 1.0,
+    "distinct_values": 1
+   }
+  },
+  "note": "Every tier-5 option enumerates the same 7 statistics within a 12-op budget; options differ only in first-match tie-breaking. LINEAGE-3 H6 SESOI is 0.02 tier-5 success."
+ },
+ "7_strategy_signal": {
+  "replay_mismatches_vs_published_S_INHERIT": 0,
+  "proposal_outcomes": {
+   "proposals": 1584,
+   "equal_fitness_to_parent": 77,
+   "improving": 526,
+   "worse": 981,
+   "duplicate_success_vector_of_parent": 0
+  },
+  "fraction_improving": 0.3321,
+  "fraction_neutral": 0.0486,
+  "fraction_worse": 0.6193,
+  "theta_final_mean_by_move_type": {
+   "T1.order": 1.326,
+   "T1.depth": 0.856,
+   "T2.kind": 0.765,
+   "T2.perm": 1.119,
+   "T3.kind": 0.699,
+   "T3.perm": 1.202,
+   "T4.order": 1.417,
+   "T4.depth": 0.839,
+   "T4.refuse": 0.728,
+   "T5.first": 1.024,
+   "T5.tail": 1.024
+  },
+  "theta_between_replicate_spearman_mean": 0.0957,
+  "theta_between_replicate_spearman_null_mean": 0.005
+ },
+ "8_matched_compute_POSTHOC": {
+  "S_INHERIT_G3 - RANDOM_48": {
+   "why": "matched 48 evaluations",
+   "test_D_POSTHOC": {
+    "mean": 0.0162,
+    "ci95": [
+     0.0044,
+     0.0275
+    ],
+    "wins": 33,
+    "ties": 1,
+    "n": 48
+   },
+   "dev": {
+    "mean": 0.0186,
+    "ci95": [
+     0.0065,
+     0.0304
+    ],
+    "wins": 33,
+    "ties": 0,
+    "n": 48
+   }
+  },
+  "S_HUMAN_G3 - RANDOM_48": {
+   "why": "matched 48 evaluations",
+   "test_D_POSTHOC": {
+    "mean": 0.0151,
+    "ci95": [
+     0.0043,
+     0.0253
+    ],
+    "wins": 33,
+    "ties": 2,
+    "n": 48
+   },
+   "dev": {
+    "mean": 0.0167,
+    "ci95": [
+     0.0057,
+     0.0274
+    ],
+    "wins": 35,
+    "ties": 1,
+    "n": 48
+   }
+  },
+  "NO_INHERIT_G1 - S_INHERIT_G3": {
+   "why": "12 evals from HUMAN vs 48 evals inherited",
+   "test_D_POSTHOC": {
+    "mean": 0.004,
+    "ci95": [
+     -0.0063,
+     0.0142
+    ],
+    "wins": 25,
+    "ties": 0,
+    "n": 48
+   },
+   "dev": {
+    "mean": 0.0044,
+    "ci95": [
+     -0.0062,
+     0.0149
+    ],
+    "wins": 25,
+    "ties": 0,
+    "n": 48
+   }
+  },
+  "NO_INHERIT_G3 - S_INHERIT_G3": {
+   "why": "inheritance ablation (prereg H2 arm pair)",
+   "test_D_POSTHOC": {
+    "mean": 0.0025,
+    "ci95": [
+     -0.0071,
+     0.0123
+    ],
+    "wins": 23,
+    "ties": 1,
+    "n": 48
+   },
+   "dev": {
+    "mean": 0.0027,
+    "ci95": [
+     -0.0073,
+     0.013
+    ],
+    "wins": 22,
+    "ties": 1,
+    "n": 48
+   }
+  },
+  "S_INHERIT_G3 - G0": {
+   "why": "total lineage gain",
+   "test_D_POSTHOC": {
+    "mean": 0.0409,
+    "ci95": [
+     0.0323,
+     0.0492
+    ],
+    "wins": 41,
+    "ties": 3,
+    "n": 48
+   },
+   "dev": {
+    "mean": 0.0434,
+    "ci95": [
+     0.0348,
+     0.0519
+    ],
+    "wins": 45,
+    "ties": 3,
+    "n": 48
+   }
+  },
+  "HUMAN_start_vs_random12_G0_dev": {
+   "HUMAN_dev": {
+    "succ": 0.86859,
+    "ops": 323.552,
+    "fit": -1.0,
+    "feasible": false
+   },
+   "G0_dev_mean": 0.8019,
+   "G0_dev_below_HUMAN": 47,
+   "n": 48
+  }
+ },
+ "9_selection_generalisation": {
+  "G0": {
+   "dev": 0.8019,
+   "val": 0.7855,
+   "test_D": 0.7974,
+   "dev_minus_test_D": 0.0045
+  },
+  "S_INHERIT_G3": {
+   "dev": 0.8453,
+   "val": 0.8252,
+   "test_D": 0.8383,
+   "dev_minus_test_D": 0.007
+  },
+  "S_HUMAN_G3": {
+   "dev": 0.8434,
+   "val": 0.8235,
+   "test_D": 0.8372,
+   "dev_minus_test_D": 0.0062
+  },
+  "NO_INHERIT_G3": {
+   "dev": 0.848,
+   "val": 0.8305,
+   "test_D": 0.8407,
+   "dev_minus_test_D": 0.0073
+  },
+  "RANDOM_48": {
+   "dev": 0.8267,
+   "val": 0.8095,
+   "test_D": 0.8221,
+   "dev_minus_test_D": 0.0046
+  },
+  "RANDOM_96": {
+   "dev": 0.8498,
+   "val": 0.8335,
+   "test_D": 0.8458,
+   "dev_minus_test_D": 0.004
+  },
+  "RANDOM_192": {
+   "dev": 0.8563,
+   "val": 0.8404,
+   "test_D": 0.852,
+   "dev_minus_test_D": 0.0043
+  },
+  "DEV_ORACLE": {
+   "dev": 0.903846,
+   "val": 0.878205,
+   "test_D": 0.894231
+  }
+ },
+ "runtime_seconds": 73.4
+}
