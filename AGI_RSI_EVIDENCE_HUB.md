@@ -1,0 +1,70 @@
+# CAIN-42 AGI–RSI Superorganism Evidence Hub
+
+**Mandatory status:** AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL · LEVEL E: NOT ESTABLISHED · Independent external replications: 0
+
+This is the central GitHub entry point for CAIN-42 AGI–RSI superorganism evidence. It links the consolidated research record, the audit snapshot, verification/replication kits, negative results, and the current qualification package. The word “superorganism” names the research program and goal; it is not a demonstrated AGI classification.
+
+## Start here
+
+| Surface | What it is | Link |
+|---|---|---|
+| Public Research HQ | 249 sealed study packages, frontier audit, invention registry, RSI lab, negative results, verifiers | [cain42-agi-rsi-superorganism-evidence-2026-12-14](https://github.com/cainstudio/cain42-agi-rsi-superorganism-evidence-2026-12-14) |
+| Evidence audit snapshot | Conservative artifact audit with cutoff 2026-12-14 and audit date 2026-12-15 | [cain42-agi-rsi-evidence-2026-12-14](https://github.com/cainstudio/cain42-agi-rsi-evidence-2026-12-14) |
+| Qualification package | Eight-gate matrix, DISCOP-1 preregistration draft, reproduction architecture, task-family rubric, lab outreach, ledger schema, verifier diagnosis | [qualification-2026-12-15/](qualification-2026-12-15/README.md) |
+| Live evidence portal | Interactive evidence feed and charts | [cain42-rsi-evidence](https://github.com/cainstudio/cain42-rsi-evidence) · [live site](https://cainstudio.github.io/cain42-rsi-evidence/) |
+| Independent reproduction | KSR-81R standalone hash-pinned reproduction kit | [cain-43-independent-reproduction](https://github.com/cainstudio/cain-43-independent-reproduction) |
+| Master evidence index | CAIN-42 verified master evidence index | [cain-42-master-evidence](https://github.com/cainstudio/cain-42-master-evidence) |
+| RSI laboratory | External benchmarks, claims matrix, eval cards, compute ledger, negatives | [cain-42-rsi-lab](https://github.com/cainstudio/cain-42-rsi-lab) |
+
+## Decisive study families
+
+- [RSI-LINEAGE-1](https://github.com/cainstudio/cain42-rsi-lineage1-2026-12-14): first-order mechanism gain on a constructed benchmark; cost failed and no successor improvement.
+- [RSI-LINEAGE-2](https://github.com/cainstudio/cain42-rsi-lineage2-2026-12-15): compounding appearance explained by compute/search, not causal inheritance.
+- [RSI-LINEAGE-3](https://github.com/cainstudio/cain42-rsi-lineage3-2026-12-15): inherited search strategy gave no measurable benefit.
+- [Meta-evolution](https://github.com/cainstudio/cain-42-meta-evolution-2026-12-12): partially supported second-order mechanism acquisition; no third-order qualification.
+- [HO-7 / V6](https://github.com/cainstudio/cain42-rsi-ho7-predictive-meta-v6): partially supported predictive meta-controller result.
+- [KSR-81R lineage archive](https://github.com/cainstudio/cain-42-ksr-lineage-71-to-81r): longitudinal KSR evidence and negative-results ledger.
+- [Corrections, 15 December 2026](https://github.com/cainstudio/cain42-agi-rsi-superorganism-evidence-2026-12-14/blob/main/corrections-2026-12-15/README.md): KSR-81R equal-compute correction, EXTBENCH H2 inconclusive result, and explained bundle checks.
+
+## Evidence-bound reading
+
+- A first-order gain exists on a constructed benchmark: protected solve rate `0.3478 → 0.9130`, but at `2.66×` compute with no successor improvement.
+- Inheritance/compounding claims remain confounded or null after stronger controls (LINEAGE-2 `C_COMPUTE`, LINEAGE-3 `NO_EFFECT`).
+- EXTBENCH-RSI-1: H1 `NOT_SUPPORTED`, H2 `SUPPORTED`, H3 `META_NOT_SUPPORTED`; governance probes passed with `941` receipts.
+- KSR-81R frozen artifacts verify internally; live/incomplete reproduction and external replication remain unresolved.
+- The eight qualification gates remain unpassed: qualification is **NOT ACHIEVED**.
+
+## What is not established
+
+- No AGI certification, Level E classification, or unrestricted RSI capability.
+- No causal higher-order RSI result sufficient for global leadership qualification.
+- No transfer to two protected real-world unseen task families under the qualification rubric.
+- No full-ledger compute/cost ratio at or below `1.0`.
+- No two unaffiliated independent laboratory replications.
+
+## Verify locally
+
+From this repository root:
+
+```bash
+python3 -m json.tool qualification-2026-12-15/GATE_ACCEPTANCE_MATRIX.json
+python3 -m json.tool qualification-2026-12-15/LEDGER_SCHEMA.json
+sha256sum -c qualification-2026-12-15/CHECKSUMS.sha256
+```
+
+From the public research HQ:
+
+```bash
+python3 verifier/verify_showcase.py
+python3 verifier/tamper_test.py
+```
+
+A hash check proves file integrity since publication. It does not prove a scientific claim.
+
+## Governance
+
+`AGENT PROPOSES → CAIN DECIDES → MCPGATE ENFORCES → SYSTEM EXECUTES → EVIDENCE REMEMBERS`
+
+`NO AUTHORIZATION → NO EXECUTION. NO EVIDENCE → NO CLAIM.`
+
+All promotional surfaces must preserve the mandatory status line and keep negatives beside positives.
