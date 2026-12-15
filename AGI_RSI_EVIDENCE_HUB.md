@@ -8,6 +8,7 @@ This is the central GitHub entry point for CAIN-42 AGI–RSI superorganism evide
 
 | Surface | What it is | Link |
 |---|---|---|
+| **DISCOP-1 Autonomous Discovery Qualification (NEW, 15 Dec 2026)** | Frozen 24-seed pilot (28,080 evals), 20-arm causal matrix, library-learning failure diagnosis, operator provenance, Gate A–H ledger & offline verifier (`verify_offline.py`) | [cain42-discop1-qualification](https://github.com/cainstudio/cain42-discop1-qualification) |
 | Public Research HQ | 249 sealed study packages, frontier audit, invention registry, RSI lab, negative results, verifiers | [cain42-agi-rsi-superorganism-evidence-2026-12-14](https://github.com/cainstudio/cain42-agi-rsi-superorganism-evidence-2026-12-14) |
 | Evidence audit snapshot | Conservative artifact audit with cutoff 2026-12-14 and audit date 2026-12-15 | [cain42-agi-rsi-evidence-2026-12-14](https://github.com/cainstudio/cain42-agi-rsi-evidence-2026-12-14) |
 | Qualification package | Eight-gate matrix, DISCOP-1 preregistration draft, reproduction architecture, task-family rubric, lab outreach, ledger schema, verifier diagnosis | [qualification-2026-12-15/](qualification-2026-12-15/README.md) |
@@ -18,6 +19,7 @@ This is the central GitHub entry point for CAIN-42 AGI–RSI superorganism evide
 
 ## Decisive study families
 
+- [DISCOP-1 Autonomous Discovery Qualification (15 Dec 2026)](https://github.com/cainstudio/cain42-discop1-qualification): frozen 24-seed development pilot + 10-seed 20-arm causal matrix + 4-seed library-learning diagnosis. Autonomous exact inverses beat operator-free (`+0.0476`, exact-screened `+0.0813`), random operators (`+0.0699`), and library learning (`+0.0514`), but **fail** against frozen handwritten operators (`-0.0116`, `1.095×` spent ops), show **zero second-order RSI** (`G2−G0R2 = −0.0094`), and fail on `1D-ARC` (`+0.0046`). Gates: A/B/C/H `PARTIAL`, D/F `FAILED`, E/G `NOT STARTED`. LIB-2 remains on hold.
 - [RSI-LINEAGE-1](https://github.com/cainstudio/cain42-rsi-lineage1-2026-12-14): first-order mechanism gain on a constructed benchmark; cost failed and no successor improvement.
 - [RSI-LINEAGE-2](https://github.com/cainstudio/cain42-rsi-lineage2-2026-12-15): compounding appearance explained by compute/search, not causal inheritance.
 - [RSI-LINEAGE-3](https://github.com/cainstudio/cain42-rsi-lineage3-2026-12-15): inherited search strategy gave no measurable benefit.
