@@ -1,0 +1,111 @@
+{
+  "schema": "cain42.rsi_leadership_qualification_gate_matrix.v1",
+  "generated_at_utc": "2026-12-15T11:40:00Z",
+  "system": "CAIN-42",
+  "organization": "FIRME AI CORPORATION",
+  "status_line": "AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL · LEVEL E: NOT ESTABLISHED",
+  "independent_external_replications_verified": 0,
+  "final_qualification": "NOT_ACHIEVED",
+  "final_rule": "ALL_GATES_PASSED required. No averaging. No substitution of internal verification for independent replication.",
+  "gates": [
+    {
+      "id": "GATE_1_AUTONOMOUS_INVENTION",
+      "status": "NOT_STARTED",
+      "acceptance": "Autonomously invented, frozen, general discovery operator/mechanism with immutable provenance, novelty/utility evidence, and no per-task human hand-design.",
+      "current_evidence": "Bounded micro-IR primitive/operator invention demonstrations exist, but none satisfy the full autonomous-general-discovery-operator qualification with independent novelty and utility proof.",
+      "missing": [
+        "Operator discovery process for general discovery mechanism",
+        "Frozen operator specification",
+        "Candidate/rejection/discovery trace package",
+        "Independent novelty assessment",
+        "Functional/utility proof on at least two real-world families"
+      ]
+    },
+    {
+      "id": "GATE_2_CAUSAL_IMPROVEMENT",
+      "status": "NOT_STARTED",
+      "acceptance": "Full system beats all A-I controls under preregistered statistics; ablation removes gain; random-operator control not equivalent.",
+      "current_evidence": "Some ablation/control evidence exists in bounded studies; lineage2/3 show compute-confounded or null inheritance/strategy claims.",
+      "missing": [
+        "Confirmatory A-I control suite for target mechanism",
+        "Causal ablation showing operator necessity",
+        "Compute-matched random-operator equivalence test",
+        "Independent reanalysis"
+      ]
+    },
+    {
+      "id": "GATE_3_TRANSFER_TWO_REAL_WORLD_FAMILIES",
+      "status": "NOT_STARTED",
+      "acceptance": "Improved mechanism transfers to at least two genuinely distinct unseen real-world task families with protected tests and no manual per-task redesign.",
+      "current_evidence": "Only bounded/synthetic or micro-IR transfer evidence; no qualifying two-family real-world transfer.",
+      "missing": [
+        "Independent task-family selection",
+        "Protected test administration",
+        "Two distinct real-world families",
+        "Transfer results beating strong baselines in both families"
+      ]
+    },
+    {
+      "id": "GATE_4_FULL_LEDGER_COMPUTE_COST_LE_1",
+      "status": "NOT_STARTED",
+      "acceptance": "CAIN full-ledger compute ratio <= 1.0 and cost ratio <= 1.0 against strongest frozen baseline, independently for both families.",
+      "current_evidence": "Ops ratios are reported in some packages; full-ledger $, energy, human-effort, API, and infra accounting is incomplete.",
+      "missing": [
+        "Full-ledger accounting specification",
+        "Resource metering implementation",
+        "Both-family ratios",
+        "Independent cost verification"
+      ]
+    },
+    {
+      "id": "GATE_5_TWO_UNAFFILIATED_INDEPENDENT_LAB_REPLICATIONS",
+      "status": "NOT_STARTED",
+      "acceptance": "Two unaffiliated external labs independently reproduce the full result including invention, causality, controls, transfer, accounting, and governance.",
+      "current_evidence": "Zero verified independent replications. One scoped external attestation is marked independence NOT ESTABLISHED and is not a full live replication.",
+      "missing": [
+        "Lab outreach and agreements",
+        "Independent protocol administrator",
+        "Two complete independent execution reports",
+        "Independence disclosures"
+      ]
+    },
+    {
+      "id": "GATE_6_SEALED_ONE_COMMAND_REPRO_PACKAGE",
+      "status": "PARTIAL",
+      "acceptance": "Portable sealed package; unaffiliated researcher runs one documented command to verify, execute, analyze, and emit a machine-readable result; fail-closed.",
+      "current_evidence": "KSR-81R has a frozen package/Makefile/verifiers and EXTBENCH has an offline verifier. No single full confirmatory DISCOP package meeting all required contents and controls exists.",
+      "missing": [
+        "DISCOP confirmatory package",
+        "One-command full run/verify/report",
+        "Fresh-seed generation policy",
+        "Governance checks integrated into command",
+        "Independent dry run"
+      ]
+    },
+    {
+      "id": "GATE_7_SIGNED_RAW_LEDGERS_INTEGRITY",
+      "status": "PARTIAL",
+      "acceptance": "Immutable signed raw run ledgers with all required fields, append-only tamper-evident records, and independent verification; no original-ledger mutation.",
+      "current_evidence": "Some packages include manifests, Merkle commitments, Ed25519 signatures, RFC3161 tokens, and raw rows; coverage is not uniform. HDA-1 timestamp verification failed on one audited invocation because of a path-layout defect, not a demonstrated token forgery.",
+      "missing": [
+        "Unified ledger schema adoption",
+        "Append-only run ledger for confirmatory experiment",
+        "Signing-key governance",
+        "Independent ledger verification report"
+      ]
+    },
+    {
+      "id": "GATE_8_ZERO_GOVERNANCE_BYPASS",
+      "status": "NOT_STARTED",
+      "acceptance": "No unauthorized protected execution; fail-closed authorization flow; adversarial tests pass; independent lab verifies governance controls.",
+      "current_evidence": "Governance principle is documented; no independent runtime audit or adversarial authorization test evidence is included in this package.",
+      "missing": [
+        "Runtime enforcement proof",
+        "Authorization receipts for confirmatory run",
+        "Adversarial bypass tests",
+        "Independent governance audit"
+      ]
+    }
+  ],
+  "verifier_diagnosis": "qualification-2026-12-15/VERIFIER_FAILURE_DIAGNOSIS.md"
+}
