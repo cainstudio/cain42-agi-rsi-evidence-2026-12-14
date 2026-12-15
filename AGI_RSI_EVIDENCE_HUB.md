@@ -14,7 +14,7 @@ This is the central GitHub entry point for CAIN-42 AGI–RSI superorganism evide
 | Evidence audit snapshot | Conservative artifact audit with cutoff 2026-12-14 and audit date 2026-12-15 | [cain42-agi-rsi-evidence-2026-12-14](https://github.com/cainstudio/cain42-agi-rsi-evidence-2026-12-14) |
 | Qualification package | Eight-gate matrix, DISCOP-1 preregistration draft, reproduction architecture, task-family rubric, lab outreach, ledger schema, verifier diagnosis | [qualification-2026-12-15/](qualification-2026-12-15/README.md) |
 | Live evidence portal | Interactive evidence feed and charts | [cain42-rsi-evidence](https://github.com/cainstudio/cain42-rsi-evidence) · [live site](https://cainstudio.github.io/cain42-rsi-evidence/) |
-| Independent reproduction | KSR-81R standalone hash-pinned reproduction kit | [cain-43-independent-reproduction](https://github.com/cainstudio/cain-43-independent-reproduction) |
+| Independent reproduction | KSR-81R standalone hash-pinned reproduction kit (**1 signed Class-D live-engine attestation verified 11/11**: Darla Brown, 15 Dec 2026, [Zenodo `25246277`](https://zenodo.org/records/25246277), raw bundle upload pending; + 1 unsigned reported 2026-12-11 re-run; `0` Class-E scientific replications) | [cain-43-independent-reproduction](https://github.com/cainstudio/cain-43-independent-reproduction) · [verification record](https://github.com/cainstudio/cain-43-independent-reproduction/tree/main/external_reproductions/2026-12-15-darla-brown) |
 | Master evidence index | CAIN-42 verified master evidence index | [cain-42-master-evidence](https://github.com/cainstudio/cain-42-master-evidence) |
 | RSI laboratory | External benchmarks, claims matrix, eval cards, compute ledger, negatives | [cain-42-rsi-lab](https://github.com/cainstudio/cain-42-rsi-lab) |
 
@@ -35,7 +35,7 @@ This is the central GitHub entry point for CAIN-42 AGI–RSI superorganism evide
 - A first-order gain exists on a constructed benchmark: protected solve rate `0.3478 → 0.9130`, but at `2.66×` compute with no successor improvement.
 - Inheritance/compounding claims remain confounded or null after stronger controls (LINEAGE-2 `C_COMPUTE`, LINEAGE-3 `NO_EFFECT`).
 - EXTBENCH-RSI-1: H1 `NOT_SUPPORTED`, H2 `SUPPORTED`, H3 `META_NOT_SUPPORTED`; governance probes passed with `941` receipts.
-- KSR-81R frozen artifacts verify internally; live/incomplete reproduction and external replication remain unresolved.
+- KSR-81R frozen artifacts verify internally, and one external signed live frozen-engine reproduction attestation passes `11/11` ([Darla Brown, 2026-12-15, Zenodo `10.5281/zenodo.25246277`](https://zenodo.org/records/25246277), `REPRODUCED` 14/14 primary, 2/2 structural, 0 determinism mismatches, 6 disclosed secondary null-control deviations; raw seed bundle & logs pending Zenodo upload; plus an earlier unsigned 2026-12-11 reported Termux re-run). This covers frozen KSR-81R only (which remains subject to the 2026-12-15 KSR-143R equal-compute correction); **Class-E independent external scientific replications remain `0`**.
 - The eight qualification gates remain unpassed: qualification is **NOT ACHIEVED**.
 
 ## What is not established
