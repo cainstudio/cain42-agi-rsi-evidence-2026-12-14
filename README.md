@@ -44,7 +44,7 @@ All of these are internal studies. Compounding self-improvement has not been est
 > ## AGI–RSI evidence hub
 > **Start here:** [AGI_RSI_EVIDENCE_HUB.md](AGI_RSI_EVIDENCE_HUB.md) — the central GitHub entry point for the public research HQ, audit snapshot, decisive study families, negative results, reproduction kits, verifiers, and the current qualification package.
 >
-> [RSI leadership qualification package](qualification-2026-12-15/README.md): **NOT ACHIEVED** · all gates either `NOT_STARTED` or `PARTIAL` · zero independent external replications.
+> [RSI leadership qualification package](qualification-2026-12-15/README.md): **NOT ACHIEVED** · all gates either `NOT_STARTED` or `PARTIAL` · zero independent scientific replications.
 
 ## What CAIN-42 is (evidence-bound)
 CAIN-42 is an experimental AI research system/program exploring governed autonomous research and recursive self-improvement (RSI). The verified local record in this package shows benchmarked mechanism-search experiments with preregistered protocols, raw results, negative outcomes, and offline verifiers.
