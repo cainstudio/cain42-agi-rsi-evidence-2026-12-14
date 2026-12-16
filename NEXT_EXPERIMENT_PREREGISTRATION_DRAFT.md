@@ -2,7 +2,7 @@
 ## RSI-PRIMITIVE-INHERIT-1
 
 **Status:** DRAFT (must be frozen/hashed/timestamped before protected test access)  
-**Program status line:** AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL · LEVEL E: NOT ESTABLISHED · External replications: 0
+**Program status line:** AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL · LEVEL E: NOT ESTABLISHED · External verification: [Amanda](https://github.com/cainstudio/cain-42-external-review-ledger) (signed paid offline review, 165 checks across 100 repositories) · [Darla Brown](https://zenodo.org/records/25246277) (signed reproduction of the frozen KSR-81R engine; run output not public yet)
 
 ### 1. Scientific question
 Can a successor generation inherit a *new executable primitive* discovered by a prior generation and thereby solve a held-out task family that is unreachable (or compute-dominated) without that inherited primitive, under compute-matched controls?
