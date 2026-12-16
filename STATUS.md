@@ -9,7 +9,8 @@
 - **AGI:** NOT ESTABLISHED
 - **RSI:** EXPERIMENTAL
 - **LEVEL E:** NOT ESTABLISHED
-- **Independent external replications:** 0
+- **External reproductions:** 1 signed and published (Darla Brown, frozen KSR-81R engine, [Zenodo 25246277](https://zenodo.org/records/25246277); run output not public yet)
+- **Independent scientific replications:** 0
 
 ## What this snapshot is
 A conservative, artifact-based status from evidence accessible on this host at audit time. It does **not** claim to be a complete census of all CAIN-42 nodes/repos/HuggingFace/GitHub artifacts; inaccessible sources are listed as unverified.
