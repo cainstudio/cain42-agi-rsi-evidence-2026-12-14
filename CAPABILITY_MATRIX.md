@@ -14,4 +14,4 @@
 | Governance/authorization enforcement | Principle documented | NO AUTHORIZATION -> NO EXECUTION | UNVERIFIED in this package | No enforcement logs/source proof included |
 | Cryptographic evidence integrity | SHA256, RFC3161 (L2/L3), baseline manifest | Verifiers PASS | Supported (integrity only) | No Ed25519 key here; integrity != scientific truth |
 | External reproduction of a frozen engine | Darla Brown, KSR-81R only | 1 signed and published | Signature valid; run not yet checkable | Logs and raw output not public ([Zenodo 25246277](https://zenodo.org/records/25246277)) |
-| Independent scientific replication | None | 0 | Not established | Needs new data or an independent implementation |
+| External review of public files | Amanda, 100 repositories | 1 signed, paid | Signature valid; independence not established | Offline checks only ([ledger](https://github.com/cainstudio/cain-42-external-review-ledger)) |

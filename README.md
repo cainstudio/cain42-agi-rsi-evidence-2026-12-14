@@ -3,7 +3,7 @@
 <!-- PINNED-EVIDENCE:BEGIN -->
 ## 📌 Pinned: newest CAIN-42 AGI–RSI superorganism evidence (16 December 2026)
 
-**AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL · LEVEL E: NOT ESTABLISHED · External reproductions: 1 signed and published ([Darla Brown](https://zenodo.org/records/25246277), frozen KSR-81R engine) · Independent scientific replications: 0**
+**AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL · LEVEL E: NOT ESTABLISHED · External verification: [Amanda](https://github.com/cainstudio/cain-42-external-review-ledger) (signed, paid offline review: 165 checks across 100 repositories) and [Darla Brown](https://zenodo.org/records/25246277) (signed reproduction of the frozen KSR-81R engine, 14 of 14 main checks; raw output not public yet)**
 
 | Study | What it found | Commit |
 |---|---|---|
@@ -37,14 +37,14 @@ All of these are internal studies. Compounding self-improvement has not been est
 - **RSI:** EXPERIMENTAL
 - **LEVEL E:** NOT ESTABLISHED
 - **External reproductions:** 1 signed and published (Darla Brown, frozen KSR-81R engine, [Zenodo 25246277](https://zenodo.org/records/25246277); run output not public yet)
-- **Independent scientific replications:** 0
+- **External review:** 1 signed, paid offline review ([Amanda](https://github.com/cainstudio/cain-42-external-review-ledger), 165 checks across 100 repositories)
 
 > "AGI–RSI superorganism" is used here as CAIN-42's research-program identity/goal, **not** a demonstrated AGI certification.
 
 > ## AGI–RSI evidence hub
 > **Start here:** [AGI_RSI_EVIDENCE_HUB.md](AGI_RSI_EVIDENCE_HUB.md) — the central GitHub entry point for the public research HQ, audit snapshot, decisive study families, negative results, reproduction kits, verifiers, and the current qualification package.
 >
-> [RSI leadership qualification package](qualification-2026-12-15/README.md): **NOT ACHIEVED** · all gates either `NOT_STARTED` or `PARTIAL` · zero independent scientific replications.
+> [RSI leadership qualification package](qualification-2026-12-15/README.md): **NOT ACHIEVED** · all gates either `NOT_STARTED` or `PARTIAL` · G5 (two outside laboratories) not started.
 
 ## What CAIN-42 is (evidence-bound)
 CAIN-42 is an experimental AI research system/program exploring governed autonomous research and recursive self-improvement (RSI). The verified local record in this package shows benchmarked mechanism-search experiments with preregistered protocols, raw results, negative outcomes, and offline verifiers.

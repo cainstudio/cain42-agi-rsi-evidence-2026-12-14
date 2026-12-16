@@ -15,4 +15,4 @@ The evidence supports **experimental RSI research** with honest negative/compute
 AGI: NOT ESTABLISHED  
 RSI: EXPERIMENTAL  
 LEVEL E: NOT ESTABLISHED  
-External reproductions: 1 signed and published ([Darla Brown](https://zenodo.org/records/25246277), frozen KSR-81R engine) · Independent scientific replications: 0
+External verification: [Amanda](https://github.com/cainstudio/cain-42-external-review-ledger) (signed, paid offline review: 165 checks across 100 repositories) and [Darla Brown](https://zenodo.org/records/25246277) (signed reproduction of the frozen KSR-81R engine, 14 of 14 main checks; raw output not public yet)

@@ -16,7 +16,7 @@
 - Generational compounding attributable to inherited mechanism/strategy (beyond compute-matched search).
 - Transfer to structurally distinct domains beyond reported withheld tier behavior.
 - AGI, Level E, or autonomous general research capability.
-- Independent scientific replication (count = 0). One external reproduction of the frozen KSR-81R engine has been signed and published by Darla Brown ([Zenodo 25246277](https://zenodo.org/records/25246277)); its run output is not public yet.
+- Independent scientific replication with new data. One external reproduction of the frozen KSR-81R engine has been signed and published by Darla Brown ([Zenodo 25246277](https://zenodo.org/records/25246277)); its run output is not public yet.
 
 ## Integrity vs scientific validity
 SHA-256 manifests, RFC-3161 timestamps, and offline verifiers support **artifact integrity / declared-check reproducibility**. They do **not** establish scientific truth, generality, or AGI.
